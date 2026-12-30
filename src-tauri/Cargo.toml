@@ -1,6 +1,6 @@
 [package]
 name = "loudness-normalizer"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "EBU R128 (LUFS) loudness normalizer"
 license = "MIT"

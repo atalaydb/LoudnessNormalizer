@@ -1,7 +1,7 @@
 {
   "name": "loudness-normalizer",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Bring songs to the same loudness with EBU R128 (LUFS)",
   "license": "MIT",
   "type": "module",
