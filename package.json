@@ -1,0 +1,27 @@
+{
+  "name": "loudness-normalizer",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Bring songs to the same loudness with EBU R128 (LUFS)",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@12.14.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "svelte-check && vite build",
+    "tauri": "tauri",
+    "licenses:update": "node scripts/licenses.mjs"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-dialog": "^2.9.0"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@tauri-apps/cli": "^2.13.1",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.6"
+  }
+}

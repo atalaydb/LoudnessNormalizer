@@ -1,0 +1,47 @@
+:root {
+  --bg: #121212;
+  --panel: #1a1a1a;
+  --raised: #242424;
+  --line: #2c2c2c;
+  --text: #f1f1f1;
+  --muted: #9c9c9c;
+  --blue: #2d8cff;
+  --green: #39ff14;
+  --amber: #ffb52e;
+  --red: #ff6b5e;
+  --figures: Bahnschrift, "DIN Alternate", "Segoe UI", sans-serif;
+  --body: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body, #app { height: 100%; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.4 var(--body);
+  overflow: hidden;
+  user-select: none;
+  cursor: default;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+::-webkit-scrollbar { width: 12px; }
+::-webkit-scrollbar-thumb { background: #3a3a3a; border: 3px solid var(--bg); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #555; }
+
+.btn {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 6px;
+  background: var(--raised);
+  white-space: nowrap;
+  transition: background 120ms, transform 120ms var(--ease);
+}
+.btn:hover:not(:disabled) { background: #303030; }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:disabled { color: #6a6a6a; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
+}

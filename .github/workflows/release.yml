@@ -1,0 +1,44 @@
+# Pushing a tag such as v0.1.0 builds the app and prepares a draft release.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Check that the tag matches the app version
+        run: |
+          $version = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          if ("v$version" -ne $env:GITHUB_REF_NAME) { throw "Tag $env:GITHUB_REF_NAME does not match version $version" }
+      - run: pnpm install --frozen-lockfile
+      - run: cargo test --lib --locked
+        working-directory: src-tauri
+      - run: pnpm tauri build
+      - name: Collect files
+        run: |
+          $v = $env:GITHUB_REF_NAME.TrimStart('v')
+          New-Item -ItemType Directory release, portable | Out-Null
+          Copy-Item src-tauri/target/release/bundle/nsis/*-setup.exe "release/LoudnessNormalizer-$v-setup.exe"
+          Copy-Item src-tauri/target/release/loudness-normalizer.exe, LICENSE, THIRD-PARTY-LICENSES.txt portable
+          Compress-Archive portable/* "release/LoudnessNormalizer-$v-portable.zip"
+          Get-ChildItem release -File | Get-FileHash -Algorithm SHA256 |
+            ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Set-Content SHA256SUMS.txt
+          Move-Item SHA256SUMS.txt release
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create $env:GITHUB_REF_NAME (Get-ChildItem release -File).FullName --draft --verify-tag --generate-notes --title "Loudness Normalizer $env:GITHUB_REF_NAME"
